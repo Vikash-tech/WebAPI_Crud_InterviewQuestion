@@ -1,0 +1,43 @@
+﻿CREATE procedure [dbo].[Usp_Crud_Operation]
+@Action Nvarchar(50),
+@Id int= null,
+@Emp_Name Nvarchar(50)=null,
+@Emp_Last Nvarchar(50)= null,
+@Address Nvarchar(50)=null ,
+@Mobile char(10)= null
+As
+Begin
+
+    IF @Action = 'Read'
+	Begin
+	Select * from EMPLOYEE;
+	End
+
+	Else IF @Action ='ReadById' AND @Id > 0
+	Begin
+	Select * from EMPLOYEE Where Id = @Id;
+	End
+	
+	ELSE IF @Action = 'Create'
+	Begin
+	Insert Into EMPLOYEE ( Id,Emp_Name,Emp_Last,Address,Mobile) 
+	Values(@Id,@Emp_Name,@Emp_Last,@Address,@Mobile);
+	End
+
+	ELSE IF @Action = 'Update'
+	Begin
+	Update EMPLOYEE SET
+	Emp_Name = @Emp_Name,
+	Emp_Last = @Emp_Last,
+	Address=@Address,
+	Mobile= @Mobile Where Id = @Id;
+	End
+
+	ELSE IF @Action = 'Delete'
+	Begin
+	Delete EMPLOYEE Where Id = @Id;
+	End
+
+End;
+
+
